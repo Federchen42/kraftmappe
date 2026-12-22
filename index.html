@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ein paar Minuten für dich</title>
+<style>
+  :root{color-scheme:light dark}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fbebe4;color:#2f2a33;font:18px/1.5 system-ui,sans-serif;text-align:center}
+  main{padding:32px 24px;max-width:420px}
+  h1{font-size:28px;line-height:1.15;margin:0 0 10px}
+  p{margin:0 0 24px;color:#6f6872}
+  button{width:132px;height:132px;border-radius:50%;border:0;background:#d9694f;color:#fff;font-size:44px;cursor:pointer}
+  button:focus-visible{outline:4px solid #2f7f7a;outline-offset:4px}
+  .t{margin-top:18px;font-variant-numeric:tabular-nums;color:#6f6872}
+  @media (prefers-color-scheme:dark){body{background:#2f2a33;color:#fbebe4}p,.t{color:#cfc6cc}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ein paar Minuten für dich</h1>
+  <p>Kopfhörer rein, bequem hinsetzen, auf Play tippen.</p>
+  <button id="b" aria-label="Abspielen">▶</button>
+  <div class="t" id="t">4:26</div>
+  <audio id="a" src="affirmationen.mp3" preload="metadata"></audio>
+</main>
+<script>
+  const a = document.getElementById('a'), b = document.getElementById('b'), t = document.getElementById('t');
+  const f = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  b.onclick = () => a.paused ? a.play() : a.pause();
+  a.onplay = () => { b.textContent = '❚❚'; b.ariaLabel = 'Pause'; };
+  a.onpause = a.onended = () => { b.textContent = '▶'; b.ariaLabel = 'Abspielen'; };
+  a.ontimeupdate = () => { t.textContent = f(a.duration - a.currentTime || 0); };
+</script>
+</body>
+</html>
